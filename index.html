@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VKB Bakery - Premium Cakes & Snacks</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #9b0000;
+            --primary-light: #ff3d3d;
+            --accent: #ff6b6b;
+            --dark: #0b0b0b;
+            --dark-light: #111;
+            --text: #fff;
+            --text-muted: #bfbdbd;
+            --card-shadow: 0 20px 60px rgba(0,0,0,0.7);
+            --radius: 14px;
+            --max-width: 1200px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(180deg, #120404 0%, #2a0707 55%, #3b0b0b 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .logo-text h1 {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-text p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            padding: 12px 15px 12px 45px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.05);
+            background: rgba(255,255,255,0.03);
+            color: var(--text);
+            width: 280px;
+            font-size: 15px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        
+        .filter select {
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.05);
+            background: rgba(255,255,255,0.03);
+            color: var(--text);
+            font-size: 15px;
+            cursor: pointer;
+        }
+        
+        .cart-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.05);
+            color: var(--text);
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .cart-btn:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .cart-count {
+            background: var(--primary);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 50px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-radius: 18px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.03);
+            box-shadow: var(--card-shadow);
+        }
+        
+        .hero-content {
+            flex: 1;
+        }
+        
+        .hero-content h2 {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+        
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            color: white;
+            box-shadow: 0 14px 40px rgba(179,0,0,0.12);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(179,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .hero-sidebar {
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .featured-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+        
+        .featured-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .featured-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .featured-badge {
+            background: rgba(255,255,255,0.02);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .featured-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        
+        .featured-item:last-child {
+            border-bottom: none;
+        }
+        
+        .featured-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .featured-emoji {
+            font-size: 24px;
+        }
+        
+        .featured-text h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .featured-text p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        
+        .add-btn {
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 8px 20px rgba(179,0,0,0.15);
+            transition: all 0.3s;
+        }
+        
+        .add-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .info-cards {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .info-card {
+            flex: 1;
+            background: rgba(255,255,255,0.02);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .info-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .info-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+        
+        /* Products Section */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 800;
+        }
+        
+        .item-count {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.006));
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.03);
+            box-shadow: 0 12px 34px rgba(0,0,0,0.6);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .product-badge {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            background: linear-gradient(90deg, #ffcb9a, #ff8f6a);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 800;
+            color: #6b2d00;
+            font-size: 12px;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-info h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        
+        .product-info p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+        
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-weight: 800;
+            color: var(--accent);
+            font-size: 20px;
+        }
+        
+        /* Cart Drawer */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: linear-gradient(180deg, rgba(0,0,0,0.95), rgba(0,0,0,0.9));
+            box-shadow: -10px 0 50px rgba(0,0,0,0.8);
+            transition: right 0.4s ease;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid rgba(255,255,255,0.03);
+        }
+        
+        .cart-drawer.active {
+            right: 0;
+        }
+        
+        .cart-header {
+            padding: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-header h3 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        
+        .close-cart {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 20px;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .close-cart:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .cart-items {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .cart-item-image {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-details h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-details p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        
+        .cart-item-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.03);
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+        
+        .quantity-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 700;
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .quantity-btn:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .quantity {
+            font-weight: 700;
+            min-width: 20px;
+            text-align: center;
+        }
+        
+        .remove-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .remove-btn:hover {
+            color: var(--accent);
+        }
+        
+        .cart-footer {
+            padding: 25px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .cart-total p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+        
+        .cart-total h4 {
+            font-size: 22px;
+            font-weight: 800;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(179,0,0,0.15);
+        }
+        
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(179,0,0,0.25);
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+        
+        .empty-cart i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, #070707, #0b0b0b);
+            border-radius: 12px;
+            padding: 40px;
+            margin-top: 50px;
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .footer-logo-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            color: white;
+        }
+        
+        .footer-logo-text h3 {
+            font-size: 20px;
+            font-weight: 800;
+        }
+        
+        .footer-logo-text p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        
+        .footer-about {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .footer-section h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .footer-contact p {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-hours p {
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        
+        .footer-hours h5 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.02);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--dark-light);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s;
+            z-index: 1001;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast i {
+            color: var(--accent);
+            font-size: 20px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+            }
+            
+            .hero-sidebar {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .header-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .search-box input {
+                width: 200px;
+            }
+            
+            .hero-content h2 {
+                font-size: 32px;
+            }
+            
+            .cart-drawer {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .hero {
+                padding: 20px;
+            }
+            
+            .hero-content h2 {
+                font-size: 28px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .info-cards {
+                flex-direction: column;
+            }
+            
+            .header-controls {
+                flex-wrap: wrap;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <!-- Replace the src with your actual logo image URL -->
+                <img src="logo.JPEG" alt="VKB Bakery Logo" class="logo-image">
+                <div class="logo-text">
+                    <h1>VKB Bakery</h1>
+                    <p>Large cake selection</p>
+                </div>
+            </div>
+            <div class="header-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search cakes (name, flavour)...">
+                </div>
+                <div class="filter">
+                    <select id="typeFilter">
+                        <option value="all">All types</option>
+                        <option value="chocolate">Chocolate</option>
+                        <option value="fruit">Fruit</option>
+                        <option value="premium">Premium</option>
+                        <option value="designer">Designer</option>
+                        <option value="classic">Classic</option>
+                    </select>
+                </div>
+                <button class="cart-btn" id="cartButton">
+                    <i class="fas fa-shopping-cart"></i>
+                    Cart <span class="cart-count">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Handcrafted cakes — Premium & fresh daily</h2>
+                <p>Explore an extensive gallery of cakes — chocolate, fruit, designer themes and classic bakery favourites. Click Add to try the demo cart (orders are simulated).</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('products')">Browse Cakes</button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('contact')">Contact / Order</button>
+                </div>
+            </div>
+            <div class="hero-sidebar">
+                <div class="featured-card">
+                    <div class="featured-header">
+                        <h3>Today's Picks</h3>
+                        <div class="featured-badge">Popular</div>
+                    </div>
+                    <div class="featured-items">
+                        <div class="featured-item">
+                            <div class="featured-info">
+                                <div class="featured-emoji">🍫</div>
+                                <div class="featured-text">
+                                    <h4>Chocolate Fudge Cake</h4>
+                                    <p>₹499 • Rich & moist</p>
+                                </div>
+                            </div>
+                            <button class="add-btn" onclick="addToCart(1)">+</button>
+                        </div>
+                        <div class="featured-item">
+                            <div class="featured-info">
+                                <div class="featured-emoji">🦄</div>
+                                <div class="featured-text">
+                                    <h4>Unicorn Cake</h4>
+                                    <p>₹899 • Party special</p>
+                                </div>
+                            </div>
+                            <button class="add-btn" onclick="addToCart(42)">+</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <p>Pickup</p>
+                        <h4>Ready in 30 mins</h4>
+                    </div>
+                    <div class="info-card">
+                        <p>Custom Orders</p>
+                        <h4>Call: +91 99433 49901</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products">
+            <div class="section-header">
+                <h2>Delicious Cakes</h2>
+                <div class="item-count"><span id="itemCount">60</span> items</div>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contact">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <!-- Replace the src with your actual logo image URL -->
+                        <img src="logo.JPEG" alt="VKB Bakery Logo" class="footer-logo-image">
+                        <div class="footer-logo-text">
+                            <h3>VKB Bakery</h3>
+                            <p>Freshly baked, since 2010</p>
+                        </div>
+                    </div>
+                    <p class="footer-about">Handmade cakes, snacks & chaat — prepared fresh daily. Custom orders & party cakes available.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-map-marker-alt"></i> Ravathure Pirivu</p>
+                        <p><i class="fas fa-phone"></i> +91 99433 49901</p>
+                        <p><i class="fas fa-envelope"></i> hello@vkbbakery.com</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Opening Hours</h4>
+                    <div class="footer-hours">
+                        <p>Mon — Sun</p>
+                        <h5>24/7 WORKING</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2025 VKB Bakery. All rights reserved.
+            </div>
+        </footer>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Your cart is empty. Add cakes to get started.</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <p>Subtotal</p>
+                <h4 id="cartTotal">₹0.00</h4>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Item added to cart</span>
+    </div>
+
+    <script>
+        // Product data with unique images
+        const products = [
+            { id: 1, name: "Chocolate Cake", desc: "Rich chocolate layers.", price: 550, type: "chocolate", image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1089&q=80" },
+            { id: 2, name: "Black Forest", desc: "Cherry & cream delight.", price: 750, type: "chocolate", image: "https://tse4.mm.bing.net/th/id/OIP.17EKhCgLc5gI1GpyivOvaQHaE8?pid=Api&P=0&h=180" },
+            { id: 3, name: "Red Velvet", desc: "Cream cheese frosting.", price: 1000, type: "premium", image: "https://tse2.mm.bing.net/th/id/OIP.6O4mX81MSegwRFn-mfZxmQHaGI?pid=Api&P=0&h=180" },
+            { id: 4, name: "Vanilla Cake", desc: "Classic soft vanilla.", price: 450, type: "classic", image: "https://tse1.mm.bing.net/th/id/OIP.33Cf6ywdPXY0TEgpd-8d4QHaHa?pid=Api&P=0&h=180" },
+            { id: 5, name: "Butterscotch", desc: "Caramel crunch cream.", price: 500, type: "premium", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDFbYdbAJcBTBKGRXaa7H_2U5V084GFobUFg&s" },
+            { id: 6, name: "Pineapple Cake", desc: "Tropical fruity taste.", price: 700, type: "fruit", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg-oDyy-qFfVRT6NTuQaeMHq0Hg7udnHWm8w&s" },
+            { id: 7, name: "Blueberry Cheesecake", desc: "Fresh berry topping.", price: 950, type: "premium", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhN2s03SLMxYZ9En_9K_aedkzxk1qZRSpUvw&s" },
+            { id: 8, name: "Mango Cake", desc: "Seasonal mango cream.", price: 1000, type: "fruit", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwUS44mhDgzF0l16ZYBG3Ws3au-C0sgYZqJnN_b7bTJ6L6Uv84wmCvCxgIyDULk-AwRmo&usqp=CAU" },
+            { id: 9, name: "Fruit Cake", desc: "Loaded with dry fruits.", price: 680, type: "fruit", image: "https://cakofy.com/cdn/shop/files/34.png?v=1734075569" },
+            { id: 10, name: "Truffle Cake", desc: "Dark chocolaty punch.", price: 1100, type: "designer", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQD_bSe2I8aZwTk6o6202jyErZtDS7Zcz-Aag&s" },
+            { id: 11, name: "Chocolate Truffle", desc: "Rich chocolate ganache.", price: 1500, type: "designer", image: "https://png.pngtree.com/png-clipart/20250120/original/pngtree-decadent-chocolate-truffle-cake-with-ganache-top-png-image_20314588.png" },
+            { id: 12, name: "Strawberry Cake", desc: "Fresh strawberry cream.", price: 580, type: "fruit", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdGmL1OPJE0pFCRBP4TdCJn7m2rMSVFcgRlw&s" },
+            { id: 42, name: "Unicorn Cake", desc: "Magical colorful cake.", price: 1500, type: "designer", image: "https://assets.winni.in/c_limit,dpr_1,fl_progressive,q_80,w_1000/53306_fairy-tale-unicorn-cake.jpeg" }
+        ];
+
+        // Cart functionality
+        let cart = [];
+        const cartButton = document.getElementById('cartButton');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartCount = document.querySelector('.cart-count');
+        const productsGrid = document.getElementById('productsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const typeFilter = document.getElementById('typeFilter');
+        const itemCount = document.getElementById('itemCount');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        // Initialize the page
+        function init() {
+            renderProducts(products);
+            updateCartCount();
+            
+            // Event listeners
+            cartButton.addEventListener('click', toggleCart);
+            closeCart.addEventListener('click', toggleCart);
+            searchInput.addEventListener('input', filterProducts);
+            typeFilter.addEventListener('change', filterProducts);
+        }
+
+        // Render products to the grid
+        function renderProducts(productsToRender) {
+            productsGrid.innerHTML = '';
+            itemCount.textContent = productsToRender.length;
+            
+            productsToRender.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    ${product.type === 'premium' || product.type === 'designer' ? '<div class="product-badge">Premium</div>' : ''}
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p>${product.desc}</p>
+                        <div class="product-footer">
+                            <div class="price">₹${product.price}</div>
+                            <button class="add-btn" onclick="addToCart(${product.id})">+</button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Filter products based on search and type
+        function filterProducts() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const type = typeFilter.value;
+            
+            const filteredProducts = products.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm) || 
+                                     product.desc.toLowerCase().includes(searchTerm);
+                const matchesType = type === 'all' || product.type === type;
+                
+                return matchesSearch && matchesType;
+            });
+            
+            renderProducts(filteredProducts);
+        }
+
+        // Add item to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            updateCartDisplay();
+            showToast(`${product.name} added to cart`);
+            
+            // Auto-open cart if it's the first item
+            if (cart.length === 1) {
+                toggleCart();
+            }
+        }
+
+        // Update cart count in the header
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        // Update cart display in the drawer
+        function updateCartDisplay() {
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Your cart is empty. Add cakes to get started.</p>
+                    </div>
+                `;
+                cartTotal.textContent = '₹0.00';
+                return;
+            }
+            
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <p>₹${item.price}</p>
+                    </div>
+                    <div class="cart-item-controls">
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            cartTotal.textContent = `₹${total.toFixed(2)}`;
+        }
+
+        // Update item quantity in cart
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (!item) return;
+            
+            item.quantity += change;
+            
+            if (item.quantity <= 0) {
+                cart = cart.filter(item => item.id !== productId);
+            }
+            
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        // Remove item from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        // Toggle cart drawer
+        function toggleCart() {
+            cartDrawer.classList.toggle('active');
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Checkout function
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const itemList = cart.map(item => `${item.quantity}x ${item.name}`).join(', ');
+            
+            alert(`Order Summary:\n\n${itemList}\n\nTotal: ₹${total.toFixed(2)}\n\nThank you for your order! We'll contact you soon.`);
+            
+            // Clear cart after checkout
+            cart = [];
+            updateCartCount();
+            updateCartDisplay();
+            toggleCart();
+        }
+
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize the page when loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
